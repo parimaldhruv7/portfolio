@@ -1,4 +1,5 @@
 import aiosmtplib
+import html
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import os
@@ -50,6 +51,10 @@ Message:
 Sent from Parimal Srivastav's Portfolio Website
         """
         
+        safe_name = html.escape(name)
+        safe_email = html.escape(email)
+        safe_message = html.escape(message).replace("\n", "<br>")
+
         html_content = f"""
 <!DOCTYPE html>
 <html>
@@ -72,15 +77,15 @@ Sent from Parimal Srivastav's Portfolio Website
         </div>
         <div class="content">
             <div class="field">
-                <span class="label">From:</span> {name}
+                <span class="label">From:</span> {safe_name}
             </div>
             <div class="field">
-                <span class="label">Email:</span> <a href="mailto:{email}">{email}</a>
+                <span class="label">Email:</span> <a href="mailto:{safe_email}">{safe_email}</a>
             </div>
             <div class="field">
                 <span class="label">Message:</span>
                 <div class="message-box">
-                    {message.replace(chr(10), '<br>')}
+                    {safe_message}
                 </div>
             </div>
             <div class="footer">

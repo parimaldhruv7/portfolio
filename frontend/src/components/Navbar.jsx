@@ -5,6 +5,8 @@ import Logo from './Logo';
 
 const navLinks = [
   { name: 'About', href: '#about' },
+  { name: 'Stack', href: '#stack' },
+  { name: 'Services', href: '#services' },
   { name: 'Experience', href: '#experience' },
   { name: 'Work', href: '#projects' },
   { name: 'Contact', href: '#contact' }

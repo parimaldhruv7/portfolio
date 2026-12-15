@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -10,15 +10,17 @@ from typing import List
 import uuid
 from datetime import datetime, timezone
 from services.email_service import send_contact_email
+from services.chat_service import ask_claude, check_rate_limit
 
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Optional MongoDB connection (only required for /api/status)
+mongo_url = os.environ.get('MONGO_URL', '').strip()
+db_name = os.environ.get('DB_NAME', 'portfolio').strip()
+client = AsyncIOMotorClient(mongo_url) if mongo_url else None
+db = client[db_name] if client is not None else None
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -72,16 +74,22 @@ class ContactRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
     message: str = Field(..., min_length=1, max_length=5000)
+    hp: str = Field("", max_length=200)
 
 class ContactResponse(BaseModel):
     success: bool
     message: str
 
 @api_router.post("/contact", response_model=ContactResponse)
-async def submit_contact_form(contact: ContactRequest):
+async def submit_contact_form(contact: ContactRequest, request: Request):
     """
     Handle contact form submission and send email
     """
+    client_ip = request.client.host if request.client else "unknown"
+    if not check_rate_limit(f"contact:{client_ip}"):
+        raise HTTPException(status_code=429, detail="Too many messages. Please wait a minute.")
+    if contact.hp.strip():
+        return ContactResponse(success=True, message="Thank you for your message!")
     try:
         # Send email
         email_sent = await send_contact_email(
@@ -113,14 +121,44 @@ async def submit_contact_form(contact: ContactRequest):
         )
 
 # Include the router in the main app
+class ChatTurn(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=1000)
+    history: List[ChatTurn] = Field(default_factory=list)
+
+
+class ChatResponse(BaseModel):
+    reply: str
+
+
+@api_router.post("/chat", response_model=ChatResponse)
+async def portfolio_chat(body: ChatRequest, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    if not check_rate_limit(client_ip):
+        raise HTTPException(status_code=429, detail="Too many messages. Please wait a minute.")
+    try:
+        reply = await ask_claude(
+            body.message,
+            [t.model_dump() for t in body.history],
+        )
+        return ChatResponse(reply=reply)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
 app.include_router(api_router)
 
+DEFAULT_CORS = "https://parimalsrivastav.com,https://www.parimalsrivastav.com,http://localhost:3000,http://127.0.0.1:3000"
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[o.strip() for o in os.environ.get('CORS_ORIGINS', DEFAULT_CORS).split(',') if o.strip()],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 # Configure logging
@@ -132,4 +170,5 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    if client is not None:
+        client.close()

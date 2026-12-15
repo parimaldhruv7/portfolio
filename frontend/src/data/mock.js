@@ -9,243 +9,290 @@ import flash from "../assets/projects/flash.webp";
 import skillgenix from "../assets/projects/skillgenix.webp";
 import ibo from "../assets/projects/ibo.webp";
 
+// Source of truth for projects, skills and experience: Resume23333.pdf
 export const projectsData = {
-  fintech: [
+  genai: [
     {
       id: 1,
-      name: "PayPanda",
-      domain: "Fintech",
-      description: "A scalable fintech platform enabling AEPS, DMT, and recharge services with secure role-based access for retailers and distributors.",
-      url: "https://paypanda.in/",
-      image: paypanda1,
-      techStack: ["React.js", "Node.js", "GraphQL", "MongoDB", "JWT", "OAuth2"],
-      impact: "Improved performance by 15% with scalable UI architecture and reduced API calls using GraphQL"
+      name: "SkillGenix",
+      domain: "GenAI / Agents",
+      description:
+        "AI-powered e-learning platform with multi-step tool-calling agents for learning content, progress evaluation, and recommendations. Recommendations stay grounded in course material using RAG.",
+      url: "https://skillsgenix.com",
+      image: skillgenix,
+      techStack: ["Python", "NestJS", "React.js", "OpenAI API", "LangChain", "RAG", "AWS"],
+      impact: "Recommendations grounded in course content through RAG and multi-step tool-calling agents",
     },
     {
       id: 2,
+      name: "Live Usage & Payments Assistant",
+      domain: "GenAI / Telecom",
+      description:
+        "GenAI assistant on live telecom usage and payment data inside Next.js customer dashboards. Answers usage summaries and payment-status questions using the OpenAI API, LangChain, and tool calling.",
+      url: "#",
+      image: null,
+      techStack: ["Next.js", "React.js", "Python", "OpenAI API", "LangChain"],
+      impact: "Live usage and payment status answered in natural language",
+    },
+    {
+      id: 3,
+      name: "Telecom Billing RAG",
+      domain: "GenAI / Telecom",
+      description:
+        "Python RAG over plan and billing FAQ documents, so customer questions resolve from the source documents. Runs separately from the live usage dashboards. Built for Credo Mobile, Midco, and Trump Mobile.",
+      url: "#",
+      image: null,
+      techStack: ["Python", "RAG", "Next.js", "REST APIs"],
+      impact: "Customer billing questions answered directly from plan and billing documents",
+    },
+  ],
+  fintech: [
+    {
+      id: 4,
+      name: "PayPanda",
+      domain: "Fintech",
+      description: "A scalable fintech platform enabling AEPS, DMT, and recharge services with secure role-based access for retailers and distributors. Includes a LangChain assistant that answers payment-status questions.",
+      url: "https://paypanda.in/",
+      image: paypanda1,
+      techStack: ["React.js", "Node.js", "Python", "LangChain", "GraphQL", "MongoDB", "JWT", "OAuth2"],
+      impact: "Improved performance by 15% with scalable UI architecture and reduced API calls using GraphQL",
+    },
+    {
+      id: 5,
       name: "PayPanda Admin",
       domain: "Fintech",
       description: "Advanced admin dashboard for managing PayPanda operations with role-based dashboards, multi-bank integrations, and real-time transaction tracking.",
       url: "https://admin.paypanda.in/",
       image: paypanda2,
       techStack: ["React", "Chart.js", "Node.js", "PostgreSQL"],
-      impact: "Real-time monitoring of 50K+ users with secure authentication system"
+      impact: "Real-time monitoring of 50K+ users with secure authentication system",
     },
     {
-      id: 3,
+      id: 6,
       name: "OnePip",
       domain: "Fintech",
       description: "A real-time trading platform with portfolio tracking, live market data, and WebSocket-based streaming for millisecond updates.",
       url: "https://onepip.app/",
       image: onepip,
       techStack: ["React.js", "Node.js", "MongoDB", "WebSockets", "GraphQL"],
-      impact: "Reduced network calls by 40% with real-time system delivering millisecond updates"
-    }
+      impact: "Reduced network calls by 40% with real-time system delivering millisecond updates",
+    },
   ],
   telecom: [
     {
-      id: 4,
+      id: 7,
       name: "Credo Mobile",
       domain: "Telecom",
       description: "Progressive mobile carrier platform offering ethical and sustainable wireless services with advanced plan management.",
       url: "https://www.credomobile.com/",
       image: credo,
       techStack: ["React", "Node.js", "Stripe", "Twilio API"],
-      impact: "Serving 100K+ customers with automated billing system"
+      impact: "Serving 100K+ customers with automated billing system",
     },
     {
-      id: 5,
+      id: 8,
       name: "Midco",
       domain: "Telecom",
       description: "Full-service telecommunications platform providing internet, TV, and phone services with self-service customer portal.",
       url: "https://midco.com/",
       image: midco,
       techStack: ["React", "TypeScript", "GraphQL", "AWS"],
-      impact: "Reduced customer support calls by 40% with self-service"
+      impact: "Reduced customer support calls by 40% with self-service",
     },
     {
-      id: 6,
+      id: 9,
       name: "Trump Mobile",
       domain: "Telecom",
       description: "Mobile carrier platform with streamlined plan selection, account management, and payment processing.",
       url: "https://trumpmobile.com/",
       image: trump,
       techStack: ["React", "Node.js", "Express", "MySQL"],
-      impact: "Optimized checkout flow increased conversions by 35%"
+      impact: "Optimized checkout flow increased conversions by 35%",
     },
     {
-      id: 7,
+      id: 10,
       name: "HBC Mobile",
       domain: "Telecom",
       description: "Community-focused mobile service platform with family plan management and usage tracking features.",
       url: "https://mobile.hbci.com/",
       image: hbc,
       techStack: ["React", "Redux", "Node.js", "MongoDB"],
-      impact: "Handles 50K+ active subscribers with real-time usage data"
+      impact: "Handles 50K+ active subscribers with real-time usage data",
     },
     {
-      id: 8,
+      id: 11,
       name: "Flash Mobile",
       domain: "Telecom",
       description: "Modern mobile carrier with transparent pricing, instant plan activation, and user-friendly account management.",
       url: "https://www.flashmobile.com/plans",
       image: flash,
       techStack: ["Next.js", "Tailwind", "Node.js", "Stripe"],
-      impact: "Instant plan activation with automated provisioning"
-    }
+      impact: "Instant plan activation with automated provisioning",
+    },
   ],
   ai_enterprise: [
     {
-      id: 9,
+      id: 12,
       name: "Averti System",
-      domain: "AI / Enterprise",
+      domain: "IoT / Enterprise",
       description: "Smart Gas & Fire Safety System that detects LPG leaks, carbon monoxide, smoke and fire - alerts you in under 2 seconds for homes, restaurants, and industries.",
       url: "https://life.avertisystems.com",
       image: null,
       techStack: ["React", "Python", "IoT", "Real-time Alerts"],
-      impact: "24/7 monitoring with 4 hazard types detection and 100% wireless system"
+      impact: "24/7 monitoring with 4 hazard types detection and 100% wireless system",
     },
     {
-      id: 10,
+      id: 13,
       name: "Client Averti",
       domain: "AI / Enterprise",
       description: "Enterprise client management platform with AI-driven analytics, reporting, and workflow automation for Averti systems.",
       url: "https://client.avertisystems.com/",
       image: null,
       techStack: ["React", "Node.js", "MongoDB", "ML Models"],
-      impact: "Automated 70% of manual workflows with AI assistance"
+      impact: "Automated 70% of manual workflows with AI assistance",
     },
-    {
-      id: 11,
-      name: "SkillGenix",
-      domain: "AI / Enterprise",
-      description: "AI-powered skill development and learning platform with personalized learning paths, progress tracking, and career growth acceleration.",
-      url: "https://skillsgenix.com",
-      image: skillgenix,
-      techStack: ["Next.js", "AI/ML", "Node.js", "Redis"],
-      impact: "Personalized learning for 10K+ users with adaptive AI"
-    }
   ],
   crm: [
     {
-      id: 12,
+      id: 14,
       name: "IBO Auction",
       domain: "E-Commerce",
       description: "Real-time bidding platform enabling users to participate in live auctions with secure transactions, dynamic price updates, and real-time UI updates.",
       url: "https://ibo.auction/",
       image: ibo,
       techStack: ["React.js", "Node.js", "REST APIs", "WebSockets"],
-      impact: "Built real-time bidding system with improved user engagement and scalable frontend"
-    }
-  ]
+      impact: "Built real-time bidding system with improved user engagement and scalable frontend",
+    },
+  ],
 };
 
+// Skills from the resume, grouped by area. GenAI first.
 export const skills = [
+  // GenAI & Agents
+  { name: "OpenAI API", category: "GenAI & Agents", level: "Expert" },
+  { name: "LangChain", category: "GenAI & Agents", level: "Expert" },
+  { name: "RAG", category: "GenAI & Agents", level: "Expert" },
+  { name: "Embeddings", category: "GenAI & Agents", level: "Advanced" },
+  { name: "Vector Databases", category: "GenAI & Agents", level: "Advanced" },
+  { name: "Prompt Engineering", category: "GenAI & Agents", level: "Expert" },
+  { name: "Function / Tool Calling", category: "GenAI & Agents", level: "Expert" },
+  { name: "Agentic Workflows", category: "GenAI & Agents", level: "Expert" },
+
   // Frontend
   { name: "React.js", category: "Frontend", level: "Expert" },
   { name: "Next.js", category: "Frontend", level: "Expert" },
   { name: "TypeScript", category: "Frontend", level: "Advanced" },
   { name: "JavaScript (ES6+)", category: "Frontend", level: "Expert" },
+  { name: "Redux", category: "Frontend", level: "Advanced" },
   { name: "Tailwind CSS", category: "Frontend", level: "Expert" },
-  { name: "Redux/Context API", category: "Frontend", level: "Advanced" },
-  
-  // Backend
+  { name: "Material UI", category: "Frontend", level: "Advanced" },
+  { name: "Ant Design", category: "Frontend", level: "Advanced" },
+
+  // Backend & APIs
   { name: "Node.js", category: "Backend", level: "Expert" },
   { name: "Express.js", category: "Backend", level: "Expert" },
-  { name: "Python", category: "Backend", level: "Advanced" },
-  { name: "GraphQL", category: "Backend", level: "Advanced" },
+  { name: "NestJS", category: "Backend", level: "Advanced" },
+  { name: "Python", category: "Backend", level: "Expert" },
   { name: "REST APIs", category: "Backend", level: "Expert" },
-  
-  // Real-time Technologies
-  { name: "Socket.io", category: "Real-time", level: "Expert" },
-  { name: "WebSockets", category: "Real-time", level: "Expert" },
-  { name: "WebRTC", category: "Real-time", level: "Advanced" },
-  { name: "Real-time Data Streaming", category: "Real-time", level: "Expert" },
-  
-  // AI/ML
-  { name: "LangChain", category: "AI/ML", level: "Advanced" },
-  { name: "OpenAI Integration", category: "AI/ML", level: "Advanced" },
-  { name: "AI Chatbots", category: "AI/ML", level: "Advanced" },
-  { name: "Machine Learning", category: "AI/ML", level: "Intermediate" },
-  
+  { name: "GraphQL", category: "Backend", level: "Advanced" },
+  { name: "WebSockets", category: "Backend", level: "Advanced" },
+
   // Database
-  { name: "MongoDB", category: "Database", level: "Expert" },
-  { name: "PostgreSQL", category: "Database", level: "Advanced" },
-  { name: "Redis", category: "Database", level: "Advanced" },
-  { name: "MySQL", category: "Database", level: "Advanced" },
-  
-  // DevOps & Cloud
-  { name: "AWS", category: "DevOps", level: "Advanced" },
-  { name: "Docker", category: "DevOps", level: "Advanced" },
-  { name: "CI/CD", category: "DevOps", level: "Intermediate" },
-  { name: "Nginx", category: "DevOps", level: "Intermediate" },
-  
-  // Other
-  { name: "Git/GitHub", category: "Tools", level: "Expert" },
-  { name: "Agile/Scrum", category: "Tools", level: "Advanced" },
-  { name: "Video/Audio Calls", category: "Specialty", level: "Advanced" },
-  { name: "Payment Integration", category: "Specialty", level: "Expert" }
+  { name: "MongoDB", category: "Database", level: "Advanced" },
+  { name: "SQL", category: "Database", level: "Advanced" },
+
+  // Security
+  { name: "JWT", category: "Security", level: "Expert" },
+  { name: "OAuth2", category: "Security", level: "Advanced" },
+  { name: "RBAC", category: "Security", level: "Expert" },
+  { name: "AES-256", category: "Security", level: "Advanced" },
+
+  // Cloud & DevOps
+  { name: "AWS", category: "Cloud & DevOps", level: "Advanced" },
+  { name: "Azure App Service", category: "Cloud & DevOps", level: "Advanced" },
+  { name: "Docker", category: "Cloud & DevOps", level: "Advanced" },
+  { name: "GitHub Actions", category: "Cloud & DevOps", level: "Advanced" },
+  { name: "CI/CD", category: "Cloud & DevOps", level: "Advanced" },
 ];
 
+// Shown in the About section.
+export const highlightSkills = [
+  "OpenAI API",
+  "LangChain",
+  "RAG",
+  "Agentic Workflows",
+  "Next.js",
+  "React.js",
+  "Node.js",
+  "Python",
+];
+
+// Newest first. Matches Resume23333.pdf.
 export const experience = [
   {
     company: "Vcare",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     range: "Oct 2025 — Present",
-    tags: ["Telecom & Payment"],
+    tags: ["Telecom & Payments", "GenAI"],
     bullets: [
-      "Developing scalable React.js frontend applications for telecom and VoIP-based platforms serving real-time usage data.",
-      "Integrating telecom and payment APIs, handling real-time data rendering across customer-facing dashboards.",
-      "Collaborating with backend and business teams to translate requirements into responsive, high-performance UI."
-    ]
+      "Build React.js and Next.js customer dashboards for telecom and VoIP platforms that show real-time usage data.",
+      "Integrate telecom and payment APIs so live usage and payment status render on those dashboards.",
+      "Build Python services for API data handling and dashboard workflows behind the React.js and Next.js UI.",
+      "Add GenAI on live usage and payment data with the OpenAI API, LangChain, and tool calling for usage summaries and payment-status answers.",
+    ],
   },
   {
-    company: "Microhub Technology",
+    company: "Enixo Corporate Solutions",
     role: "Full Stack Developer",
     range: "Dec 2024 — Oct 2025",
-    tags: ["Telecom"],
+    tags: ["GenAI", "E-Learning"],
     bullets: [
-      "Built and enhanced frontend applications using React.js and modern JavaScript for telecom and service-based platforms.",
-      "Translated business requirements into functional UI components, integrating REST APIs and optimizing frontend performance.",
-      "Contributed to solution design in cross-functional team discussions, supporting full delivery lifecycle from requirements to deployment."
-    ]
+      "Built SkillGenix with Python, NestJS, and React.js using the OpenAI API, LangChain, and multi-step tool-calling agents for learning content and recommendations.",
+      "Applied RAG and prompt engineering in SkillGenix so recommendations stay grounded in course content.",
+      "Developed React.js applications on REST and GraphQL APIs for telecom and service-based platforms.",
+      "Built secure client portals with JWT authentication and role-based access control (RBAC).",
+    ],
   },
   {
     company: "PayPanda",
-    role: "React Developer",
+    role: "Full Stack Developer",
     range: "Jun 2024 — Nov 2024",
     tags: ["Fintech"],
     bullets: [
-      "Developed fintech dashboards using React.js and Redux for payment systems including AEPS, DMT, and wallet services.",
-      "Integrated APIs for real-time transaction data, improving UI performance and overall user experience.",
-      "Collaborated with cross-functional teams in an Agile environment to deliver payment platform features on schedule."
-    ]
+      "Built full stack fintech dashboards with React.js, Node.js, Redux, and Python for AEPS, DMT, wallet, and recharge, with role-based views for Retailers and Distributors.",
+      "Built Python, OpenAI API, and LangChain assistant features that answer payment-status questions.",
+      "Built an OAuth2 admin portal from scratch and reduced its page-load time by 15%.",
+      "Deployed with Docker and GitHub Actions on Azure App Service.",
+    ],
   },
   {
     company: "Tech Aura Private Limited",
-    role: "React Developer",
+    role: "Full Stack Developer",
     range: "Apr 2022 — Jun 2024",
     tags: ["CRM & Telecom"],
     bullets: [
-      "Built reusable UI components using React.js, HTML, CSS, and JavaScript for CRM and telecom-based applications.",
-      "Implemented responsive, user-friendly designs and collaborated with backend teams on API integration.",
-      "Enhanced application usability and performance across mobile, tablet, and desktop devices."
-    ]
-  }
+      "Built CRM and telecom screens with React.js and Node.js, backed by REST APIs, including reusable React.js components.",
+      "Delivered responsive interfaces for mobile, tablet, and desktop.",
+      "Built a Python and OpenAI helper that summarizes service records and answers common support questions.",
+    ],
+  },
 ];
 
 export const socialLinks = [
   { name: "GitHub", url: "https://github.com/parimaldhruv7", icon: "github" },
   { name: "LinkedIn", url: "https://linkedin.com/in/parimalsrivastav", icon: "linkedin" },
-  { name: "Email", url: "mailto:parimaldhruv7@gmail.com", icon: "mail" }
+  { name: "Email", url: "mailto:parimaldhruv7@gmail.com", icon: "mail" },
 ];
 
 export const personalInfo = {
   name: "Parimal Srivastav",
-  title: "Full Stack Developer",
-  tagline: "Building scalable fintech, telecom, and AI platforms",
+  title: "GenAI & Full Stack Engineer",
+  tagline: "Forward deployed engineer building production RAG systems, LLM agents, and full-stack AI products",
   email: "parimaldhruv7@gmail.com",
   phone: "+91 7985724785",
   location: "Noida, India",
-  resumeUrl: "/resume.pdf"
+  resumeUrl: "/resume.pdf",
+  // Set REACT_APP_CAL_URL in your build environment to your Cal.com link.
+  bookingUrl: process.env.REACT_APP_CAL_URL || "#contact",
+  availability: "Available for GenAI & full-stack projects",
 };

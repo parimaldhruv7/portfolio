@@ -1,8 +1,34 @@
 .App {
   min-height: 100vh;
-  background-color: #0a192f;
+  background-color: #071324;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(100, 255, 218, 0.06), transparent 35%),
+    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.08), transparent 40%),
+    linear-gradient(rgba(100, 255, 218, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 255, 218, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
   position: relative;
   overflow-x: hidden;
+}
+
+.ai-gradient-text {
+  background: linear-gradient(95deg, #64ffda 0%, #38bdf8 48%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
 }
 
 /* Smooth scrolling, offset for fixed nav height */

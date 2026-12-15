@@ -1,13 +1,9 @@
 import React from 'react';
-import { skills, personalInfo } from '../data/mock';
+import { highlightSkills, personalInfo } from '../data/mock';
 import Logo from './Logo';
 import useScrollReveal from '../hooks/useScrollReveal';
 
-const featuredSkills = skills
-  .filter((s) => s.level === 'Expert')
-  .map((s) => s.name)
-  .slice(0, 10);
-
+// This file renders the About section (id="about").
 const About = () => {
   const [ref, isRevealed] = useScrollReveal();
 
@@ -24,22 +20,20 @@ const About = () => {
         <div className="md:col-span-3 space-y-4 text-slate leading-relaxed">
           <p>
             Hello! I'm <span className="text-slate-lightest font-medium">{personalInfo.name}</span>, a{' '}
-            {personalInfo.title.toLowerCase()} based in {personalInfo.location} who enjoys turning
-            complex problems into scalable, real-time products. I specialize in {' '}
-            <span className="text-slate-lightest">React.js</span> and{' '}
-            <span className="text-slate-lightest">Node.js</span>, and I'm most at home building
-            systems that move data instantly — think WebSockets, GraphQL, and live dashboards.
+            {personalInfo.title.toLowerCase()} based in {personalInfo.location}. I build production
+            RAG systems and LLM agents, and the React.js, Next.js, and Node.js products around them,
+            so AI features work for real users, not just in demos.
           </p>
           <p>
-            Over the years I've shipped production platforms across fintech, telecom, and AI —
-            from a real-time trading app with millisecond updates, to admin dashboards monitoring
-            50K+ users, to AI-assisted learning platforms and IoT safety systems. I care about
-            performance, secure architecture, and interfaces that feel effortless to use.
+            Over 4+ years I've shipped fintech, telecom, and e-learning platforms. My recent work
+            includes <span className="text-slate-lightest">SkillGenix</span>, an AI learning platform with
+            multi-step tool-calling agents, and GenAI assistants on live telecom usage and payment data.
+            I care about grounded answers, secure architecture, and interfaces that feel effortless to use.
           </p>
-          <p>Here are a few technologies I've been working with recently:</p>
+          <p>Here are the tools I use most right now:</p>
 
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2 mt-4 p-0 list-none font-mono text-sm">
-            {featuredSkills.map((skill) => (
+            {highlightSkills.map((skill) => (
               <li
                 key={skill}
                 className="group relative pl-5 text-slate transition-colors duration-200 hover:text-slate-lightest"
