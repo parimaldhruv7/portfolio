@@ -67,7 +67,12 @@ const Services = () => {
             return (
               <article
                 key={offer.number}
-                className="group rounded-xl border border-navy-lightest bg-navy-light/70 backdrop-blur-sm p-6 flex flex-col transition-all duration-300 hover:border-green/50 hover:-translate-y-1.5 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)]"
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+                }}
+                className="spotlight-card group rounded-xl border border-navy-lightest bg-navy-light/70 backdrop-blur-sm p-6 flex flex-col transition-all duration-300 hover:border-green/50 hover:-translate-y-1.5 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)]"
               >
                 <div className="flex items-center justify-between mb-5">
                   <span className="p-2.5 rounded-lg bg-navy border border-navy-lightest text-green group-hover:border-green/50 transition-colors">

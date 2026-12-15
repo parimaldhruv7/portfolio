@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import { personalInfo } from '../data/mock';
 import Logo from './Logo';
 
@@ -100,6 +100,15 @@ const Navbar = () => {
               );
             })}
           </ol>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+            aria-label="Open command palette"
+            className="ml-3 inline-flex items-center gap-2 px-2.5 py-1.5 text-[11px] rounded-md border border-navy-lightest bg-navy-light/70 text-slate hover:border-green/50 hover:text-green transition-colors"
+          >
+            <Search size={12} />
+            <kbd className="font-mono text-[10px]">⌘K</kbd>
+          </button>
           <a
             href={personalInfo.resumeUrl}
             target="_blank"

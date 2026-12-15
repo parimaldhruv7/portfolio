@@ -65,7 +65,12 @@ const Stack = () => {
             return (
               <div
                 key={group.key}
-                className={`rounded-xl border border-navy-lightest bg-gradient-to-br ${group.accent} bg-navy-light/70 backdrop-blur-sm p-6 transition-all duration-300 hover:border-green/50 hover:-translate-y-1`}
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+                }}
+                className={`spotlight-card rounded-xl border border-navy-lightest bg-gradient-to-br ${group.accent} bg-navy-light/70 backdrop-blur-sm p-6 transition-all duration-300 hover:border-green/50 hover:-translate-y-1`}
               >
                 <div className="flex items-center gap-2.5 mb-4">
                   <span className="p-2 rounded-lg bg-navy border border-navy-lightest text-green">

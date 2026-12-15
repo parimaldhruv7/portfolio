@@ -11,6 +11,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import ChatWidget from "./components/ChatWidget";
+import CommandPalette from "./components/CommandPalette";
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -54,6 +55,7 @@ function App() {
       <Contact />
       <Footer />
       <ChatWidget />
+      <CommandPalette />
     </div>
   );
 }

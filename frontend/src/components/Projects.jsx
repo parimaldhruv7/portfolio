@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Folder, ExternalLink, Zap, Sparkles, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Folder, ExternalLink, Zap, Sparkles, ArrowRight, Play, Terminal } from 'lucide-react';
 import { projectsData } from '../data/mock';
 import useScrollReveal from '../hooks/useScrollReveal';
 
@@ -11,14 +11,60 @@ const PIPELINE_STEPS = [
   { label: 'Grounded Output', sub: 'Content & Progress' },
 ];
 
+const DEMO_SCENARIOS = [
+  {
+    id: 'study',
+    label: 'Generate RAG Study Plan',
+    prompt: '"Build a 2-week LangChain + RAG roadmap for my SkillGenix cohort"',
+    traces: [
+      'POST /api/agent/query  { user_id: "stu_402", intent: "study_plan" }',
+      'vector.search(top_k=4) → matched 4 curriculum chunks (score 0.91)',
+      'agent.select_tool("generate_roadmap", { weeks: 2, level: "mid" })',
+      'nestjs.syncProgress() → persisted 14 milestones in PostgreSQL',
+      'response: Grounded 2-week plan with citations & quiz checkpoints (640ms)',
+    ],
+  },
+  {
+    id: 'billing',
+    label: 'Check Telecom Bill',
+    prompt: '"Why did my March telecom bill increase by $18?"',
+    traces: [
+      'POST /api/assistant/chat  { acct: "VCR-8841", channel: "web" }',
+      'vector.search("roaming_tariff_2026") → retrieved 3 policy clauses',
+      'agent.select_tool("get_live_usage", { month: "2026-03" })',
+      'billing_api.fetchInvoice() → +4.2 GB international roaming ($18.00)',
+      'response: Explained $18 roaming charge + offered $10 travel add-on (510ms)',
+    ],
+  },
+  {
+    id: 'payments',
+    label: 'Verify Payment Status',
+    prompt: '"Did merchant settlement #PP-9021 clear today?"',
+    traces: [
+      'POST /api/fintech/assist  { merchant: "PP-9021", auth: "JWT+RBAC" }',
+      'vector.search("settlement_sla_rules") → T+1 clearing policy',
+      'agent.select_tool("query_settlement_ledger", { ref: "PP-9021" })',
+      'ledger_api.status() → CLEARED · ₹1,42,500 · UTR #HDFC992817',
+      'response: Confirmed cleared settlement with UTR & receipt link (420ms)',
+    ],
+  },
+];
+
+const handleSpotlightMove = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
 const ProjectCard = ({ project, index = 0 }) => {
   const [ref, isRevealed] = useScrollReveal();
 
   return (
     <div
       ref={ref}
+      onMouseMove={handleSpotlightMove}
       style={{ transitionDelay: `${(index % 3) * 70}ms` }}
-      className={`reveal-on-scroll ${isRevealed ? 'is-revealed' : ''} group relative bg-navy-light/80 backdrop-blur-sm border border-navy-lightest hover:border-green/50 rounded-xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)]`}
+      className={`spotlight-card reveal-on-scroll ${isRevealed ? 'is-revealed' : ''} group relative bg-navy-light/80 backdrop-blur-sm border border-navy-lightest hover:border-green/50 rounded-xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.7)]`}
     >
       <div className="relative h-44 overflow-hidden bg-navy-lightest">
         {project.image ? (
@@ -84,7 +130,33 @@ const TABS = [
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState('all');
+  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+  const timerRef = useRef(null);
   const heroProject = projectsData.genai[0];
+  const scenario = DEMO_SCENARIOS[scenarioIdx];
+
+  const runSimulation = (idx = scenarioIdx) => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    setScenarioIdx(idx);
+    setActiveStep(0);
+    setIsRunning(true);
+    let step = 0;
+    timerRef.current = setInterval(() => {
+      step += 1;
+      if (step >= PIPELINE_STEPS.length) {
+        clearInterval(timerRef.current);
+        setIsRunning(false);
+      } else {
+        setActiveStep(step);
+      }
+    }, 650);
+  };
+
+  useEffect(() => () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+  }, []);
 
   const allProjects = [
     ...projectsData.genai,
@@ -156,23 +228,89 @@ const Projects = () => {
             )}
           </div>
 
-          {/* System Architecture Flow */}
+          {/* Interactive System Architecture Flow */}
           <div className="pt-5 border-t border-navy-lightest/80">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate mb-3">
-              System Architecture Flow
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              {PIPELINE_STEPS.map((step, idx) => (
-                <React.Fragment key={step.label}>
-                  <div className="px-3 py-2 rounded-lg bg-navy border border-navy-lightest text-left">
-                    <p className="font-mono text-xs text-green font-medium">{step.label}</p>
-                    <p className="text-[11px] text-slate">{step.sub}</p>
-                  </div>
-                  {idx < PIPELINE_STEPS.length - 1 && (
-                    <ArrowRight size={14} className="text-slate/60 hidden sm:block" />
-                  )}
-                </React.Fragment>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate">
+                Interactive Agent / RAG Flow · Click a prompt or step
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {DEMO_SCENARIOS.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => runSimulation(i)}
+                    className={`px-2.5 py-1 rounded-full font-mono text-[11px] border transition-colors ${
+                      scenarioIdx === i
+                        ? 'bg-green/15 border-green/60 text-green'
+                        : 'bg-navy border-navy-lightest text-slate hover:border-green/40 hover:text-slate-lightest'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => runSimulation(scenarioIdx)}
+                  disabled={isRunning}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[11px] bg-green text-navy font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                >
+                  <Play size={10} /> {isRunning ? 'Running…' : 'Run'}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              {PIPELINE_STEPS.map((step, idx) => {
+                const isCurrent = idx === activeStep;
+                const isDone = idx < activeStep;
+                return (
+                  <React.Fragment key={step.label}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (timerRef.current) clearInterval(timerRef.current);
+                        setIsRunning(false);
+                        setActiveStep(idx);
+                      }}
+                      className={`px-3 py-2 rounded-lg text-left border transition-all duration-300 ${
+                        isCurrent
+                          ? 'bg-green/15 border-green shadow-[0_0_20px_-4px_rgba(100,255,218,0.5)] scale-[1.02]'
+                          : isDone
+                          ? 'bg-navy border-green/40'
+                          : 'bg-navy border-navy-lightest hover:border-green/40'
+                      }`}
+                    >
+                      <p className="font-mono text-xs text-green font-medium">{step.label}</p>
+                      <p className="text-[11px] text-slate">{step.sub}</p>
+                    </button>
+                    {idx < PIPELINE_STEPS.length - 1 && (
+                      <ArrowRight
+                        size={14}
+                        className={`hidden sm:block transition-colors ${
+                          idx < activeStep ? 'text-green' : 'text-slate/50'
+                        }`}
+                      />
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            {/* Live Trace Preview */}
+            <div className="rounded-xl bg-navy/90 border border-navy-lightest px-4 py-3 font-mono text-xs">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-slate mb-1.5">
+                <span className="inline-flex items-center gap-1.5 text-slate-light">
+                  <Terminal size={12} className="text-green" />
+                  Prompt: {scenario.prompt}
+                </span>
+                <span className="text-green shrink-0">
+                  Step {activeStep + 1}/{PIPELINE_STEPS.length}
+                </span>
+              </div>
+              <p className="text-green/95 leading-relaxed">
+                &gt; {scenario.traces[activeStep]}
+              </p>
             </div>
           </div>
         </div>

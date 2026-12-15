@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles } from 'lucide-react';
+import { MessageSquare, X, Send, Sparkles, Copy, Check } from 'lucide-react';
 import axios from 'axios';
 import { personalInfo } from '../data/mock';
 
@@ -14,6 +14,8 @@ const SUGGESTIONS = [
 
 const ChatWidget = () => {
   const [open, setOpen] = useState(false);
+  const [showHint, setShowHint] = useState(true);
+  const [copied, setCopied] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([
@@ -23,6 +25,25 @@ const ChatWidget = () => {
     },
   ]);
   const endRef = useRef(null);
+
+  useEffect(() => {
+    const onOpen = () => {
+      setOpen(true);
+      setShowHint(false);
+    };
+    window.addEventListener('open-ai-chat', onOpen);
+    const hideTimer = setTimeout(() => setShowHint(false), 7000);
+    return () => {
+      window.removeEventListener('open-ai-chat', onOpen);
+      clearTimeout(hideTimer);
+    };
+  }, []);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(personalInfo.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   useEffect(() => {
     if (open && endRef.current) {
@@ -91,13 +112,24 @@ const ChatWidget = () => {
                 <p className="text-[11px] font-mono text-green">Powered by Claude · Resume-grounded</p>
               </div>
             </div>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close AI chat"
-              className="p-1.5 rounded-lg text-slate hover:text-slate-lightest hover:bg-navy-lightest/50 transition-colors"
-            >
-              <X size={16} />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={copyEmail}
+                title="Copy Parimal's email"
+                aria-label="Copy email"
+                className="p-1.5 rounded-lg text-slate hover:text-green hover:bg-navy-lightest/50 transition-colors"
+              >
+                {copied ? <Check size={15} className="text-green" /> : <Copy size={15} />}
+              </button>
+              <button
+                onClick={() => setOpen(false)}
+                aria-label="Close AI chat"
+                className="p-1.5 rounded-lg text-slate hover:text-slate-lightest hover:bg-navy-lightest/50 transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
           </div>
 
           <div className="p-4 h-72 overflow-y-auto space-y-3 text-sm">
@@ -119,8 +151,10 @@ const ChatWidget = () => {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-xl px-3.5 py-2 bg-navy-light border border-navy-lightest text-xs font-mono text-green animate-pulse">
-                  Thinking…
+                <div className="rounded-xl px-3.5 py-2.5 bg-navy-light border border-navy-lightest flex items-center gap-1.5">
+                  <span className="typing-dot w-1.5 h-1.5 rounded-full bg-green" />
+                  <span className="typing-dot w-1.5 h-1.5 rounded-full bg-green" />
+                  <span className="typing-dot w-1.5 h-1.5 rounded-full bg-green" />
                 </div>
               </div>
             )}
@@ -165,8 +199,24 @@ const ChatWidget = () => {
         </div>
       )}
 
+      {!open && showHint && (
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(true);
+            setShowHint(false);
+          }}
+          className="mb-2.5 ml-auto block px-3 py-1.5 rounded-xl bg-navy-light/95 border border-green/40 text-[11px] font-mono text-slate-lightest shadow-lg hover:border-green transition-colors"
+        >
+          Ask about my RAG &amp; Next.js work →
+        </button>
+      )}
+
       <button
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setOpen((v) => !v);
+          setShowHint(false);
+        }}
         aria-label="Toggle AI Assistant"
         className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-navy-light border border-green/50 text-slate-lightest shadow-[0_10px_30px_-10px_rgba(100,255,218,0.35)] hover:border-green hover:-translate-y-0.5 transition-all duration-300"
       >
