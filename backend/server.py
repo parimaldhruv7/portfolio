@@ -1,7 +1,10 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
+try:
+    from motor.motor_asyncio import AsyncIOMotorClient
+except ImportError:  # motor is optional; only the /api/status routes need MongoDB
+    AsyncIOMotorClient = None
 import os
 import logging
 from pathlib import Path
@@ -19,7 +22,7 @@ load_dotenv(ROOT_DIR / '.env')
 # Optional MongoDB connection (only required for /api/status)
 mongo_url = os.environ.get('MONGO_URL', '').strip()
 db_name = os.environ.get('DB_NAME', 'portfolio').strip()
-client = AsyncIOMotorClient(mongo_url) if mongo_url else None
+client = AsyncIOMotorClient(mongo_url) if (mongo_url and AsyncIOMotorClient) else None
 db = client[db_name] if client is not None else None
 
 # Create the main app without a prefix
